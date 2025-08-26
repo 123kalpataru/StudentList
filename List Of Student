@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student List</title>
+</head>
+<body>
+    <h3>Student Entry</h3>
+    <label for="name">Student Name:</label>
+    <input type="text" id="name"> <br><br>
+    <label for="age">Student Age:</label>
+    <input type="text" id="age"> <br><br>
+    <label for="grade">Student Grade:</label>
+    <input type="text" id="grade"> <br><br>
+    <button id="btn">Add Student</button>
+
+    <h2>Student List</h2>
+    <table border="1" id="studentTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+
+    <script>
+        let nameInput = document.getElementById("name"); // Renamed for clarity
+        let ageInput = document.getElementById("age");   // Renamed for clarity
+        let gradeInput = document.getElementById("grade"); // Renamed for clarity
+        let addButton = document.getElementById("btn");   // Renamed for clarity
+        let studentTableBody = document.querySelector("#studentTable tbody"); // Select the tbody
+
+        addButton.addEventListener("click", function() {
+            // Get values from input fields
+            const studentName = nameInput.value.trim();
+            const studentAge = ageInput.value.trim();
+            const studentGrade = gradeInput.value.trim();
+
+            // Basic validation (optional but good practice)
+            if (!studentName || !studentAge || !studentGrade) {
+                alert("Please fill in all student details.");
+                return; // Stop the function if validation fails
+            }
+
+            // Create a new table row (<tr>) for each student
+            let newRow = document.createElement("tr");
+
+            // Create table data cells (<td>)
+            let nameCell = document.createElement("td");
+            nameCell.innerText = studentName;
+
+            let ageCell = document.createElement("td");
+            ageCell.innerText = studentAge;
+
+            let gradeCell = document.createElement("td");
+            gradeCell.innerText = studentGrade;
+
+            let actionCell = document.createElement("td");
+            let deleteButton = document.createElement("button");
+            deleteButton.innerText = "Delete";
+            deleteButton.className = "delete-btn"; // Add a class for styling and targeting
+
+            // Add event listener to the delete button
+            deleteButton.addEventListener("click", function() {
+                // When delete is clicked, remove the parent row (newRow)
+                newRow.remove();
+            });
+
+            // Append the delete button to the action cell
+            actionCell.appendChild(deleteButton);
+
+            // Append all cells to the new row
+            newRow.append(nameCell, ageCell, gradeCell, actionCell);
+
+            // Append the new row to the table body
+            studentTableBody.appendChild(newRow);
+
+            // Clear input fields after adding
+            nameInput.value = "";
+            ageInput.value = "";
+            gradeInput.value = "";
+        });
+    </script>
+</body>
+</html>
